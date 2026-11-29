@@ -1,6 +1,6 @@
-# SceneRoute
+# Semantic Indoor Navigation with RRT and SHACL
 
-SceneRoute plans indoor robot routes from semantic point clouds. It builds a 2D map and uses a rapidly exploring random tree (RRT) to find a route to a free stopping point near the requested object. The planner records each candidate segment's obstacle clearance, restricted-zone entry, and personal-space intersections in RDF. Only candidates that pass the SHACL rules enter the tree.
+This project builds a 2D map from a semantic point cloud and uses a rapidly exploring random tree (RRT) to find a route to a free stopping point near the requested object. The planner records each candidate segment's obstacle clearance, restricted-zone entry, and personal-space intersections in RDF. Only candidates that pass the SHACL rules enter the tree.
 
 ## Set up the navigation workspace
 

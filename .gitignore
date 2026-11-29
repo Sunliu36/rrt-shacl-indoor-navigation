@@ -1,4 +1,4 @@
-# Track the SceneRoute implementation. The full working copy also holds
+# Track the RRT planner and SHACL rules. The full working copy also holds
 # upstream inputs, datasets, generated outputs, and local reports.
 /*
 !/.gitignore
