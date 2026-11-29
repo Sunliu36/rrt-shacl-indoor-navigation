@@ -1,0 +1,13 @@
+# This repository tracks the HW2 implementation overlay. The full Drive
+# working copy also holds course materials, data, outputs, and the report.
+/*
+!/.gitignore
+!/README.md
+!/ontology/
+!/part1_planning/
+
+/ontology/*
+!/ontology/rules.ttl
+
+/part1_planning/*
+!/part1_planning/*.py

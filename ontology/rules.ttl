@@ -1,0 +1,41 @@
+@prefix hw2: <http://taica.course/hw2/ontology#> .
+@prefix sh:  <http://www.w3.org/ns/shacl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+
+# The planner supplies the measurements; this shape decides which edges are feasible.
+
+hw2:FeasibleEdgeShape a sh:NodeShape ;
+    sh:targetClass hw2:Edge ;
+
+    sh:property [
+        sh:path hw2:obstacleClearance ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:datatype xsd:double ;
+        # Clearance threshold in metres.
+        sh:minInclusive "0.12"^^xsd:double ;
+        sh:message "F1: invalid or insufficient obstacle clearance."
+    ] ;
+
+    sh:property [
+        sh:path hw2:entersRestrictedZone ;
+        sh:node hw2:GoalContainingZoneShape ;
+        sh:message "F2: an entered restricted zone does not contain the goal."
+    ] ;
+
+    sh:property [
+        sh:path hw2:entersPersonalSpace ;
+        sh:maxCount 0 ;
+        sh:message "F3: the edge enters personal space."
+    ] .
+
+# Only zones reached through an edge's entersRestrictedZone link are checked here.
+hw2:GoalContainingZoneShape a sh:NodeShape ;
+    sh:property [
+        sh:path hw2:containsGoal ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ;
+        sh:maxCount 1 ;
+        sh:hasValue true
+    ] .
