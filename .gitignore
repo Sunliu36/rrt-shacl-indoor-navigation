@@ -1,5 +1,5 @@
-# This repository tracks the HW2 implementation overlay. The full Drive
-# working copy also holds course materials, data, outputs, and the report.
+# Track the SceneRoute implementation. The full working copy also holds
+# upstream inputs, datasets, generated outputs, and local reports.
 /*
 !/.gitignore
 !/README.md

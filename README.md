@@ -1,14 +1,14 @@
-# Physical AI HW2: Robot Navigation
+# SceneRoute
 
-This repository tracks the HW2 planner implementation and its SHACL rules. The planner builds a 2D map from a semantic point cloud, uses an RRT to propose and validate candidate edges, and writes the evaluated edges and final route to RDF.
+SceneRoute plans indoor robot routes from semantic point clouds. It builds a 2D map and uses a rapidly exploring random tree (RRT) to find a route to a free stopping point near the requested object. The planner records each candidate segment's obstacle clearance, restricted-zone entry, and personal-space intersections in RDF. Only candidates that pass the SHACL rules enter the tree.
 
-## Set up the course workspace
+## Set up the navigation workspace
 
-This is an overlay, not a standalone distribution. For a fresh Git clone, first obtain the official course starter at commit `9ec6d2903f45a854e66b07c0d294186c96082488`. Copy the tracked `part1_planning/*.py` and `ontology/rules.ttl` into the corresponding locations in a working copy of the starter's `hw2/` folder. The starter provides the Pixi configuration and lockfile, point cloud, test cases, ontology schema, and verifier. The full Drive working copy already contains these inputs.
+This repository contains the planner and rules. To run a fresh clone, use the original Physical AI starter at commit `9ec6d2903f45a854e66b07c0d294186c96082488`. Copy `part1_planning/*.py` and `ontology/rules.ttl` into the corresponding locations under the starter's `hw2/` directory. The starter provides the Pixi configuration and lockfile, point cloud, test cases, ontology schema, and verifier. The full Drive working copy already contains these inputs.
 
 ## Plan and verify
 
-Run the following from the full HW2 working directory, with `pixi` installed and on `PATH`. Use a separate working copy if you need to preserve the archived outputs: the pipeline writes to `part1_output/` and `part2_output/`.
+Run the following from the full navigation workspace, with `pixi` installed and on `PATH`. Use a separate working copy if you need to preserve the archived outputs: the pipeline writes to `part1_output/` and `part2_output/`.
 
 ```sh
 pixi install -e habitat
@@ -19,8 +19,8 @@ pixi run -e habitat part1
 pixi run -e habitat part2 --no-draw
 ```
 
-The saved local run passed the four public checks for all ten test cases. The final grader independently checks restricted-zone and personal-space geometry.
+In the saved local run, all ten scenarios passed the verifier's RDF structure, SHACL consistency, collision, and goal-arrival checks. Habitat reported zero collisions. Those checks do not independently verify restricted-zone and personal-space geometry.
 
 ## Keep local files out of Git
 
-The ignore rules keep the course starter inputs and verifier, Replica scene, virtual environment, maps and RDF outputs, report, and submission archive out of commits. The submission ZIP is maintained separately from this Git workspace. Use a private GitHub repository for coursework and check course and dataset permissions before sharing it more widely.
+The ignore rules keep the starter inputs and verifier, Replica scene, virtual environment, generated maps and RDF records, and local reports out of commits. Check the upstream project and dataset permissions before redistributing any of those files.
