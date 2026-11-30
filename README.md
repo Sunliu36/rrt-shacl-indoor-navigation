@@ -2,6 +2,8 @@
 
 This project builds a 2D map from a semantic point cloud and uses a rapidly exploring random tree (RRT) to find a route to a free stopping point near the requested object. The planner records each candidate segment's obstacle clearance, restricted-zone entry, and personal-space intersections in RDF. Only candidates that pass the SHACL rules enter the tree.
 
+Course handout: [HW2 — A Robot Navigation Framework (PDF)](source/NTHU_HW2_A_Robot_Navigation_Framework.pdf).
+
 ## Set up the navigation workspace
 
 This repository contains the planner and rules. To run a fresh clone, use the original Physical AI starter at commit `9ec6d2903f45a854e66b07c0d294186c96082488`. Copy `part1_planning/*.py` and `ontology/rules.ttl` into the corresponding locations under the starter's `hw2/` directory. The starter provides the Pixi configuration and lockfile, point cloud, test cases, ontology schema, and verifier. The full Drive working copy already contains these inputs.

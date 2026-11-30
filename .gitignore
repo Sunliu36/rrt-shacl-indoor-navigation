@@ -1,13 +1,17 @@
-# Track the RRT planner and SHACL rules. The full working copy also holds
-# upstream inputs, datasets, generated outputs, and local reports.
+# Track the RRT planner, SHACL rules, and the assignment handout. Keep upstream
+# inputs, datasets, generated outputs, and local reports out of Git.
 /*
 !/.gitignore
 !/README.md
 !/ontology/
 !/part1_planning/
+!/source/
 
 /ontology/*
 !/ontology/rules.ttl
 
 /part1_planning/*
 !/part1_planning/*.py
+
+/source/*
+!/source/NTHU_HW2_A_Robot_Navigation_Framework.pdf
